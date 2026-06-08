@@ -1,0 +1,1214 @@
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon de Réussir - 会員限定ポータル</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans JP, Playfair Display) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #fbf8f6; /* 柔らかいオフホワイト */
+        }
+        .serif-font {
+            font-family: 'Playfair Display', 'Noto Sans JP', serif;
+        }
+        /* 女性起業家らしい、エレガントで上質なカラーパレット（くすみピンク、ゴールド、ディープブラウン） */
+        .color-primary { color: #8C6250; }       /* ブロンズブラウン */
+        .bg-primary { background-color: #8C6250; }
+        .bg-primary-light { background-color: #F5EFEB; }
+        .color-accent { color: #D4A373; }        /* シャンパンゴールド */
+        .bg-accent { background-color: #D4A373; }
+        .bg-accent-light { background-color: #FAEDCD; }
+        .border-accent { border-color: #D4A373; }
+        
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A373;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="text-neutral-800">
+
+    <div class="min-h-screen flex flex-col md:flex-row">
+        <!-- サイドナビゲーション（レスポンシブ） -->
+        <aside class="w-full md:w-64 bg-white border-r border-neutral-100 flex flex-col justify-between shrink-0">
+            <div>
+                <!-- ロゴ・ヘッダー -->
+                <div class="p-6 border-b border-neutral-50 border-solid flex items-center justify-between">
+                    <div>
+                        <h1 class="serif-font text-xl font-bold tracking-wider color-primary">Réussir</h1>
+                        <p class="text-[10px] text-neutral-400 uppercase tracking-widest">Premium Academy</p>
+                    </div>
+                    <div class="md:hidden">
+                        <button id="menu-toggle" class="p-1 text-neutral-500 hover:text-neutral-800">
+                            <i data-lucide="menu"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ユーザープロフィール要約 -->
+                <div class="p-6 bg-gradient-to-r from-[#F5EFEB] to-white flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-[#D4A373] text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                        美咲
+                    </div>
+                    <div>
+                        <p class="text-xs text-neutral-400">プレミアム会員</p>
+                        <p class="text-xs font-semibold text-neutral-700">櫻井 美咲 様</p>
+                    </div>
+                </div>
+
+                <!-- メニューリンク -->
+                <nav id="sidebar-menu" class="p-4 space-y-1">
+                    <a href="#" onclick="switchTab('dashboard')" class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all bg-primary-light color-primary">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        <span>ダッシュボード</span>
+                    </a>
+                    <a href="#" onclick="switchTab('zoom')" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-neutral-500 hover:bg-neutral-50 hover:text-neutral-800">
+                        <i data-lucide="video" class="w-4 h-4"></i>
+                        <span>Zoom講義・スケジュール</span>
+                        <span class="ml-auto bg-amber-500 text-white text-[10px] px-2 py-0.5 rounded-full">LIVE</span>
+                    </a>
+                    <a href="#" onclick="switchTab('archives')" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-neutral-500 hover:bg-neutral-50 hover:text-neutral-800">
+                        <i data-lucide="play-circle" class="w-4 h-4"></i>
+                        <span>講義アーカイブ</span>
+                    </a>
+                    <a href="#" onclick="switchTab('materials')" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-neutral-500 hover:bg-neutral-50 hover:text-neutral-800">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        <span>ワークブック・資料</span>
+                    </a>
+                    <a href="#" onclick="switchTab('billing')" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-neutral-500 hover:bg-neutral-50 hover:text-neutral-800">
+                        <i data-lucide="credit-card" class="w-4 h-4"></i>
+                        <span>ご契約・マイページ</span>
+                    </a>
+                    
+                    <div class="pt-4 mt-4 border-t border-neutral-100">
+                        <p class="px-4 text-[10px] font-bold text-neutral-400 uppercase tracking-widest mb-2">管理者用ツール</p>
+                        <a href="#" onclick="switchTab('admin')" class="nav-item flex items-center gap-3 px-4 py-2 rounded-xl text-xs font-medium transition-all text-neutral-400 hover:bg-red-50 hover:text-red-700">
+                            <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+                            <span>講義・資料の管理</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- フッター部 -->
+            <div class="p-4 border-t border-neutral-100 text-xs text-neutral-400">
+                <p class="font-medium text-neutral-600">Salon de Réussir</p>
+                <p class="mt-1">© 2026 Réussir Inc.</p>
+            </div>
+        </aside>
+
+        <!-- メインコンテンツ -->
+        <main class="flex-1 flex flex-col min-w-0">
+            <!-- 上部ヘッダーバー -->
+            <header class="bg-white border-b border-neutral-100 h-16 flex items-center justify-between px-6 md:px-8 shrink-0">
+                <div class="flex items-center gap-4">
+                    <h2 id="page-title" class="text-base font-semibold text-neutral-800">ダッシュボード</h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <!-- お知らせ通知 -->
+                    <button class="relative p-2 text-neutral-400 hover:text-neutral-600 rounded-full hover:bg-neutral-50" onclick="switchTab('dashboard')">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full"></span>
+                    </button>
+                    <!-- ヘルプ・お問い合わせ -->
+                    <a href="https://docs.google.com/forms" target="_blank" class="hidden sm:flex items-center gap-1.5 text-xs text-neutral-500 hover:text-[#8C6250] bg-neutral-50 px-3 py-1.5 rounded-full transition-all">
+                        <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                        <span>運営にお問い合わせ</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- スクロール可能なコンテンツ領域 -->
+            <div class="flex-1 overflow-y-auto p-6 md:p-8">
+
+                <!-- 1. ダッシュボードタブ -->
+                <div id="tab-dashboard" class="tab-content space-y-8">
+                    <!-- ウェルカムバナー -->
+                    <div class="bg-gradient-to-r from-[#8C6250] to-[#A37E70] rounded-3xl p-6 md:p-8 text-white relative overflow-hidden shadow-sm">
+                        <div class="relative z-10 max-w-lg">
+                            <span class="bg-white/20 text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded-full text-white backdrop-blur-sm">
+                                2026 PREMIUM ACADEMY
+                            </span>
+                            <h3 class="serif-font text-2xl md:text-3xl font-bold mt-4 mb-2 leading-tight">自分らしいビジネスの柱を構築し、輝き続ける。</h3>
+                            <p class="text-xs md:text-sm text-neutral-100 font-light leading-relaxed">櫻井さん、今週も素晴らしい一歩を踏み出しましょう。直近のライブ講義は本日14:00からスタートします！</p>
+                            <div class="mt-6 flex flex-wrap gap-3">
+                                <button onclick="switchTab('zoom')" class="bg-white text-[#8C6250] hover:bg-neutral-50 text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm transition-all flex items-center gap-2">
+                                    <i data-lucide="video" class="w-4 h-4"></i> Zoom講義に参加
+                                </button>
+                                <button onclick="switchTab('archives')" class="bg-white/10 hover:bg-white/20 text-white text-xs font-medium px-5 py-2.5 rounded-full transition-all flex items-center gap-2 border border-white/20">
+                                    <i data-lucide="play" class="w-3.5 h-3.5"></i> アーカイブを観る
+                                </button>
+                            </div>
+                        </div>
+                        <div class="absolute -right-8 -bottom-12 opacity-10 pointer-events-none">
+                            <i data-lucide="sparkles" class="w-64 h-64 text-white"></i>
+                        </div>
+                    </div>
+
+                    <!-- グリッド構成 -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- 左・中央カラム (2スパン) -->
+                        <div class="lg:col-span-2 space-y-8">
+                            <!-- 直近のLive講義 -->
+                            <div class="bg-white rounded-2xl p-6 border border-neutral-100 shadow-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-neutral-800 flex items-center gap-2">
+                                        <span class="w-1.5 h-4 bg-accent rounded-full"></span>
+                                        まもなく開催のLIVE講義
+                                    </h4>
+                                    <button onclick="switchTab('zoom')" class="text-xs color-primary font-medium hover:underline flex items-center gap-1">
+                                        一覧を見る <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                                <div id="dashboard-next-zoom">
+                                    <!-- 動的に読み込み -->
+                                </div>
+                            </div>
+
+                            <!-- 最新のアーカイブ動画 -->
+                            <div class="bg-white rounded-2xl p-6 border border-neutral-100 shadow-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-neutral-800 flex items-center gap-2">
+                                        <span class="w-1.5 h-4 bg-accent rounded-full"></span>
+                                        最新の録画アーカイブ
+                                    </h4>
+                                    <button onclick="switchTab('archives')" class="text-xs color-primary font-medium hover:underline flex items-center gap-1">
+                                        すべての動画 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                                <div id="dashboard-latest-archives" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- 動的に読み込み -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 右カラム (1スパン) -->
+                        <div class="space-y-8">
+                            <!-- 講師からの今週のアドバイス -->
+                            <div class="bg-gradient-to-br from-[#FAEDCD]/50 to-white rounded-2xl p-6 border border-[#FAEDCD] shadow-sm">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-white shadow-sm flex items-center justify-center bg-amber-100">
+                                        <!-- アバタープレースホルダー -->
+                                        <span class="text-xl">👩‍💼</span>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-neutral-400">メイン講師</p>
+                                        <p class="text-sm font-bold text-neutral-700">橘 麗奈 (Reina Tachibana)</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white rounded-xl p-4 border border-amber-100 relative">
+                                    <div class="absolute -top-2 left-4 w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-b-[8px] border-b-white"></div>
+                                    <p class="text-xs text-neutral-600 leading-relaxed font-light">
+                                        「皆さんこんにちは！今週は、集客の自動化に向けた『公式LINEの導線設計』について解説します。アーカイブ動画のロードマップに沿って進めれば、必ず美しい仕組みが作れます。迷ったらお気軽にご質問フォームから送ってくださいね。」
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- 最新の配布資料（PDF） -->
+                            <div class="bg-white rounded-2xl p-6 border border-neutral-100 shadow-sm">
+                                <h4 class="font-bold text-neutral-800 flex items-center gap-2 mb-4">
+                                    <span class="w-1.5 h-4 bg-accent rounded-full"></span>
+                                    新着の配布ワークシート
+                                </h4>
+                                <div id="dashboard-latest-materials" class="space-y-3">
+                                    <!-- 動的に読み込み -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Zoom講義・スケジュールタブ -->
+                <div id="tab-zoom" class="tab-content hidden space-y-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-neutral-800">Zoom講義・ライブスケジュール</h3>
+                            <p class="text-xs text-neutral-500 mt-1">リアルタイムで橘講師に質問できる講義スケジュールです。スケジュール帳への登録もお忘れなく！</p>
+                        </div>
+                        <div class="flex items-center gap-3 bg-amber-50 border border-amber-200 text-amber-800 text-xs px-4 py-2.5 rounded-xl font-medium">
+                            <i data-lucide="info" class="w-4 h-4"></i>
+                            <span>講義開始の10分前から入室可能です。</span>
+                        </div>
+                    </div>
+
+                    <!-- ライブ配信中または直近の講義（最上部ハイライト） -->
+                    <div id="active-zoom-card">
+                        <!-- 動的にメインのZoomカードを表示 -->
+                    </div>
+
+                    <!-- 今後のスケジュール一覧 -->
+                    <div class="bg-white rounded-2xl border border-neutral-100 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-neutral-50 flex items-center justify-between">
+                            <h4 class="font-bold text-neutral-800">今後の講義スケジュール一覧</h4>
+                            <span class="text-xs text-neutral-400">全スケジュールを表示しています</span>
+                        </div>
+                        <div class="divide-y divide-neutral-50" id="zoom-schedule-list">
+                            <!-- スケジュール一覧がここに入る -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 講義アーカイブタブ -->
+                <div id="tab-archives" class="tab-content hidden space-y-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-neutral-800">講義動画アーカイブ</h3>
+                            <p class="text-xs text-neutral-500 mt-1">過去に配信された全てのオンライン講義を、いつでも繰り返しご視聴いただけます。</p>
+                        </div>
+                        <!-- 簡易フィルター -->
+                        <div class="flex flex-wrap gap-2" id="video-categories-filter">
+                            <button onclick="filterVideos('all')" class="category-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-[#8C6250] text-white transition-all shadow-sm">すべて</button>
+                            <button onclick="filterVideos('マインドセット')" class="category-btn px-4 py-1.5 rounded-full text-xs font-medium text-neutral-600 bg-white hover:bg-neutral-50 border border-neutral-100 transition-all">マインドセット</button>
+                            <button onclick="filterVideos('集客・導線')" class="category-btn px-4 py-1.5 rounded-full text-xs font-medium text-neutral-600 bg-white hover:bg-neutral-50 border border-neutral-100 transition-all">集客・導線</button>
+                            <button onclick="filterVideos('ローンチ・販売')" class="category-btn px-4 py-1.5 rounded-full text-xs font-medium text-neutral-600 bg-white hover:bg-neutral-50 border border-neutral-100 transition-all">ローンチ・販売</button>
+                            <button onclick="filterVideos('自動化システム')" class="category-btn px-4 py-1.5 rounded-full text-xs font-medium text-neutral-600 bg-white hover:bg-neutral-50 border border-neutral-100 transition-all">自動化システム</button>
+                        </div>
+                    </div>
+
+                    <!-- メインプレイヤーエリア（動画クリック時に展開） -->
+                    <div id="video-player-container" class="hidden bg-white rounded-2xl border border-neutral-100 shadow-sm p-4 md:p-6 space-y-4">
+                        <div class="relative aspect-video rounded-xl overflow-hidden bg-neutral-900 flex items-center justify-center">
+                            <!-- ダミー動画プレイヤー -->
+                            <div id="video-iframe-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-white bg-gradient-to-t from-black/80 via-black/40 to-black/20 p-8 text-center">
+                                <button onclick="playMockVideo()" class="w-20 h-20 bg-accent hover:bg-[#D4A373]/90 text-white rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-105 mb-4">
+                                    <i data-lucide="play" class="w-10 h-10 ml-1"></i>
+                                </button>
+                                <h4 id="player-active-title" class="text-lg md:text-xl font-bold mb-2">講義タイトルがここに入ります</h4>
+                                <p class="text-xs text-neutral-300 max-w-md" id="player-active-desc">講義の説明文。起業に必要なマインドセットから具体的な集客の手順を解説します。</p>
+                                
+                                <!-- 本物の埋め込み動画を模倣するエリア -->
+                                <div id="mock-video-playing" class="hidden absolute inset-0 bg-neutral-950 flex flex-col items-center justify-center">
+                                    <div class="w-full h-full flex flex-col justify-between p-4">
+                                        <div class="flex justify-between items-center text-xs text-neutral-300">
+                                            <span class="bg-black/50 px-2 py-1 rounded">Salon de Réussir オンライン講義</span>
+                                            <button onclick="stopMockVideo()" class="text-white hover:text-red-400 font-bold bg-black/50 px-3 py-1 rounded">閉じる</button>
+                                        </div>
+                                        <!-- 再生バーのモック -->
+                                        <div class="space-y-2">
+                                            <div class="w-full bg-neutral-700 h-1 rounded overflow-hidden">
+                                                <div id="video-progress" class="bg-accent h-full w-0 transition-all duration-1000"></div>
+                                            </div>
+                                            <div class="flex justify-between text-[11px] text-neutral-400">
+                                                <span id="video-time-current">0:00</span>
+                                                <span id="video-time-total">45:20</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-t border-neutral-50 pt-4">
+                            <div>
+                                <span id="player-active-category" class="bg-primary-light text-[#8C6250] text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">カテゴリ</span>
+                                <h3 id="player-active-title-bottom" class="text-lg font-bold text-neutral-800 mt-2">講義タイトル</h3>
+                                <p id="player-active-date" class="text-xs text-neutral-400 mt-1">配信日: 2026/01/15</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="toggleVideoCompleted()" id="completed-btn" class="flex items-center gap-2 border border-neutral-200 hover:border-neutral-300 text-xs font-semibold px-4 py-2 rounded-xl transition-all">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-neutral-400"></i>
+                                    <span>受講完了にする</span>
+                                </button>
+                                <a id="player-active-material" href="#" onclick="switchTab('materials')" class="flex items-center gap-2 bg-[#8C6250] hover:bg-[#8C6250]/90 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-sm">
+                                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                                    <span>この講義のレジュメを見る</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- アーカイブ動画カードグリッド -->
+                    <div id="archives-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- アーカイブが動的にレンダーされます -->
+                    </div>
+                </div>
+
+                <!-- 4. ワークブック・資料ダウンロードタブ -->
+                <div id="tab-materials" class="tab-content hidden space-y-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-neutral-800">ワークブック・配布資料</h3>
+                            <p class="text-xs text-neutral-500 mt-1">講義で使用するワークシートや、自学自習を加速するためのPDFレジュメをダウンロードできます。</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-neutral-50 border border-neutral-100 rounded-xl px-3 py-1.5">
+                            <i data-lucide="search" class="w-4 h-4 text-neutral-400"></i>
+                            <input type="text" id="material-search" oninput="searchMaterials()" placeholder="キーワードで資料検索..." class="bg-transparent border-none text-xs focus:outline-none focus:ring-0 text-neutral-700 w-44">
+                        </div>
+                    </div>
+
+                    <!-- カテゴリ別カード -->
+                    <div id="materials-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- 動的にマテリアルファイルを生成して挿入 -->
+                    </div>
+                </div>
+
+                <!-- 5. 契約・マイページタブ -->
+                <div id="tab-billing" class="tab-content hidden space-y-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-neutral-800">ご契約・アカウント管理</h3>
+                        <p class="text-xs text-neutral-500 mt-1">ご加入中のプラン情報、お支払い情報、プロフィール設定をご確認いただけます。</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- 契約内容カード -->
+                        <div class="bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm space-y-6">
+                            <h4 class="font-bold text-neutral-800 flex items-center gap-2">
+                                <i data-lucide="award" class="w-5 h-5 text-accent"></i>
+                                ご加入中のプラン
+                            </h4>
+                            <div class="bg-[#F5EFEB] rounded-xl p-5 text-center relative overflow-hidden">
+                                <span class="bg-[#D4A373] text-white text-[9px] px-2.5 py-0.5 rounded-full font-bold uppercase tracking-widest absolute top-3 right-3 shadow-sm">ACTIVE</span>
+                                <p class="text-xs text-neutral-500">年間パスポート会員</p>
+                                <p class="serif-font text-2xl font-bold text-neutral-800 mt-2">Réussir Elite Class</p>
+                                <p class="text-[11px] text-neutral-400 mt-1">次回自動更新: 2027年3月31日</p>
+                            </div>
+                            <div class="space-y-3 pt-2">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-neutral-400">月額換算料金</span>
+                                    <span class="font-bold text-neutral-700">¥19,800 (税込)</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-neutral-400">お支払い方法</span>
+                                    <span class="text-neutral-700 flex items-center gap-1">クレジットカード (•••• 4242)</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-neutral-400">次回の引き落とし日</span>
+                                    <span class="text-neutral-700">2026年7月1日</span>
+                                </div>
+                            </div>
+                            <button onclick="showToast('契約情報アップデート画面は現在メンテナンス中です')" class="w-full py-2.5 bg-neutral-50 hover:bg-neutral-100 text-neutral-600 text-xs font-semibold rounded-xl transition-all border border-neutral-100">
+                                お支払い方法を変更する
+                            </button>
+                        </div>
+
+                        <!-- アカウント情報編集 -->
+                        <div class="lg:col-span-2 bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm space-y-6">
+                            <h4 class="font-bold text-neutral-800 flex items-center gap-2">
+                                <i data-lucide="user" class="w-5 h-5 text-[#8C6250]"></i>
+                                会員プロフィール設定
+                            </h4>
+                            <form id="profile-form" onsubmit="saveProfile(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-1.5">
+                                        <label class="text-xs font-bold text-neutral-500 block">お名前（必須）</label>
+                                        <input type="text" id="profile-name" value="櫻井 美咲" required class="w-full bg-neutral-50 border border-neutral-100 rounded-xl px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#8C6250] focus:outline-none">
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label class="text-xs font-bold text-neutral-500 block">メールアドレス（ログイン用）</label>
+                                        <input type="email" id="profile-email" value="misaki.s@example.com" required class="w-full bg-neutral-50 border border-neutral-100 rounded-xl px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#8C6250] focus:outline-none">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-1.5">
+                                        <label class="text-xs font-bold text-neutral-500 block">サロンでの表示名（ニックネーム）</label>
+                                        <input type="text" id="profile-nickname" value="みさき" class="w-full bg-neutral-50 border border-neutral-100 rounded-xl px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#8C6250] focus:outline-none">
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <label class="text-xs font-bold text-neutral-500 block">会員ID</label>
+                                        <input type="text" readonly value="RE-908234-P" class="w-full bg-neutral-100 border border-neutral-100 rounded-xl px-4 py-2.5 text-xs text-neutral-400 cursor-not-allowed">
+                                    </div>
+                                </div>
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-bold text-neutral-500 block">ご自身のビジネス名（または事業概要）</label>
+                                    <textarea id="profile-biz" rows="3" class="w-full bg-neutral-50 border border-neutral-100 rounded-xl px-4 py-2.5 text-xs focus:ring-1 focus:ring-[#8C6250] focus:outline-none" placeholder="例: 女性向けオンラインヨガ教室、カウンセラーなど">女性起業家向けWEBデザイナー</textarea>
+                                </div>
+                                <div class="flex justify-end pt-2">
+                                    <button type="submit" class="bg-primary hover:bg-[#8C6250]/90 text-white text-xs font-semibold px-6 py-3 rounded-xl transition-all shadow-sm">
+                                        プロフィールを保存する
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. 管理者ツール（シームレスに編集・追加を行うための画面） -->
+                <div id="tab-admin" class="tab-content hidden space-y-6">
+                    <div class="bg-red-50 border border-red-200 text-red-800 p-4 rounded-xl flex items-start gap-3">
+                        <i data-lucide="shield-alert" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-xs">【管理者モード】</h4>
+                            <p class="text-[11px] text-red-700 mt-1">
+                                このタブは、サイト運営者（女性起業家ご本人様）のみが閲覧可能です。受講生に提供するアーカイブ動画、Zoomスケジュール、配布資料（PDF）のコンテンツ追加や、各種情報を一元管理・編集できます。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 管理者ダッシュボード -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- 動画の追加 -->
+                        <div class="bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm space-y-4">
+                            <h4 class="font-bold text-neutral-800 flex items-center gap-2 border-b border-neutral-100 pb-2">
+                                <i data-lucide="video" class="w-4 h-4 text-accent"></i>
+                                1. アーカイブ動画を追加する
+                            </h4>
+                            <form id="admin-add-video" onsubmit="adminAddVideo(event)" class="space-y-3">
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">講義タイトル</label>
+                                    <input type="text" id="admin-video-title" required placeholder="例：ファン化を加速するプロフィールの書き方" class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">カテゴリ</label>
+                                    <select id="admin-video-category" class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs">
+                                        <option value="マインドセット">マインドセット</option>
+                                        <option value="集客・導線">集客・導線</option>
+                                        <option value="ローンチ・販売">ローンチ・販売</option>
+                                        <option value="自動化システム">自動化システム</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">講義の詳細・概要説明</label>
+                                    <textarea id="admin-video-desc" rows="2" placeholder="講義内で解説しているポイントを記入..." class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs"></textarea>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">動画の埋め込みURL / ID（Vimeoなど）</label>
+                                    <input type="text" id="admin-video-url" value="https://player.vimeo.com/video/888888" class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white text-xs font-semibold py-2 rounded-lg transition-all shadow-sm">
+                                    動画アーカイブを登録
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Zoomスケジュールの管理 -->
+                        <div class="bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm space-y-4">
+                            <h4 class="font-bold text-neutral-800 flex items-center gap-2 border-b border-neutral-100 pb-2">
+                                <i data-lucide="calendar" class="w-4 h-4 text-accent"></i>
+                                2. Zoom配信予定を追加する
+                            </h4>
+                            <form id="admin-add-zoom" onsubmit="adminAddZoom(event)" class="space-y-3">
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">イベント名（講義タイトル）</label>
+                                    <input type="text" id="admin-zoom-title" required placeholder="例：第5回 質問回答グルコン" class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">開催日時</label>
+                                    <input type="text" id="admin-zoom-datetime" required placeholder="例：2026/06/15 14:00〜15:30" class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">講師名</label>
+                                    <input type="text" id="admin-zoom-speaker" value="橘 麗奈" class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">ZoomミーティングURL</label>
+                                    <input type="url" id="admin-zoom-url" value="https://zoom.us/j/1234567890" class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white text-xs font-semibold py-2 rounded-lg transition-all shadow-sm">
+                                    Zoom予定をスケジュール登録
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- PDF資料ダウンロードの登録 -->
+                        <div class="bg-white rounded-2xl border border-neutral-100 p-6 shadow-sm space-y-4">
+                            <h4 class="font-bold text-neutral-800 flex items-center gap-2 border-b border-neutral-100 pb-2">
+                                <i data-lucide="file-plus" class="w-4 h-4 text-accent"></i>
+                                3. 資料（PDF）の配信登録
+                            </h4>
+                            <form id="admin-add-material" onsubmit="adminAddMaterial(event)" class="space-y-3">
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">資料・レジュメ名</label>
+                                    <input type="text" id="admin-material-title" required placeholder="例：公式LINE配信シナリオ設計テンプレート" class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">カテゴリ</label>
+                                    <select id="admin-material-category" class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs">
+                                        <option value="マインドセット">マインドセット</option>
+                                        <option value="集客・導線">集客・導線</option>
+                                        <option value="ローンチ・販売">ローンチ・販売</option>
+                                        <option value="自動化システム">自動化システム</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">資料の説明文</label>
+                                    <textarea id="admin-material-desc" rows="2" placeholder="資料の概要、活用方法について..." class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs"></textarea>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-bold text-neutral-400 block mb-1">ダウンロードファイルリンク（Googleドライブ等）</label>
+                                    <input type="text" id="admin-material-url" value="https://drive.google.com/file/d/xxxxx/view" class="w-full bg-neutral-50 border border-neutral-100 rounded-lg px-3 py-2 text-xs">
+                                </div>
+                                <button type="submit" class="w-full bg-accent hover:bg-accent/90 text-white text-xs font-semibold py-2 rounded-lg transition-all shadow-sm">
+                                    資料をライブラリに追加
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- 簡易トースト通知用 -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-neutral-800 text-white text-xs px-4 py-3 rounded-xl shadow-lg transition-all transform translate-y-20 opacity-0 pointer-events-none flex items-center gap-2 z-50">
+        <i data-lucide="check-circle" class="w-4 h-4 text-green-400"></i>
+        <span id="toast-message">メッセージ</span>
+    </div>
+
+    <!-- JS ロジック -->
+    <script>
+        // サンプルデータ (受講生の体験性を上げるためのリアルなデモデータ)
+        let zoomSchedules = [
+            {
+                id: 1,
+                title: "【今月メイン】自動売上構築システム・1Day集中実践ワークショップ",
+                datetime: "本日 14:00〜16:30",
+                speaker: "橘 麗奈",
+                url: "https://zoom.us/j/demo1",
+                isActive: true,
+                desc: "今月の最重要講義！ご自身のロードマップを実際に書き出して、自動化モデルを構築する実践会です。"
+            },
+            {
+                id: 2,
+                title: "高成約率を叶える個別コンサルティング・セールス基礎講座",
+                datetime: "2026/06/15 11:00〜12:30",
+                speaker: "橘 麗奈",
+                url: "https://zoom.us/j/demo2",
+                isActive: false,
+                desc: "セールスに苦手意識がある方のための、自然に『買いたいです』と言われるための台本設計トレーニング。"
+            },
+            {
+                id: 3,
+                title: "第4回 Q&A公開グループコンサルティング",
+                datetime: "2026/06/24 20:00〜21:30",
+                speaker: "橘 麗奈",
+                url: "https://zoom.us/j/demo3",
+                isActive: false,
+                desc: "ビジネス設計からマインドセットまで、日々の疑問をなんでもその場で直接解決します！夜間の開催です。"
+            }
+        ];
+
+        let archiveVideos = [
+            {
+                id: 101,
+                title: "【Day 1】ビジネスの軸を決める「ペルソナ超深掘り＆コンセプト構築」",
+                category: "マインドセット",
+                desc: "売れるビジネスの最大の基礎となるコンセプト設計と、誰にサービスを届けるかのペルソナ分析を、体系的フレームワークに沿って完成させます。",
+                url: "https://player.vimeo.com/video/example1",
+                duration: "45分20秒",
+                date: "2026/04/10",
+                completed: true
+            },
+            {
+                id: 102,
+                title: "【Day 2】SNSから毎月安定して30名をファン化する集客動線マップ",
+                category: "集客・導線",
+                desc: "Instagramや公式LINEを活用し、押し売りせずにお客様に集まっていただくための自動集客ファネル（流れ）を大公開します。",
+                url: "https://player.vimeo.com/video/example2",
+                duration: "1時間15分",
+                date: "2026/04/24",
+                completed: true
+            },
+            {
+                id: 103,
+                title: "【Day 3】リピート率80%超え！愛され高単価商品のパッケージ化設計術",
+                category: "ローンチ・販売",
+                desc: "価値に見合う高単価（30万円〜）の本命商品を美しくパッケージし、生徒さんを理想の状態へと導くロードマップ型商品の作り方。",
+                url: "https://player.vimeo.com/video/example3",
+                duration: "58分10秒",
+                date: "2026/05/10",
+                completed: false
+            },
+            {
+                id: 104,
+                title: "【Day 4】集客・決済・講義配信をすべてシームレスにする自動化構築実習",
+                category: "自動化システム",
+                desc: "ITが苦手な女性でもできる！ツール連携による会員獲得後のシームレスなおもてなし構築と、時間を生み出すシステムの使い方解説。",
+                url: "https://player.vimeo.com/video/example4",
+                duration: "1時間30分",
+                date: "2026/05/25",
+                completed: false
+            }
+        ];
+
+        let materials = [
+            {
+                id: 201,
+                title: "【Concept】究極のペルソナ設計シート.pdf",
+                category: "マインドセット",
+                size: "1.4 MB",
+                desc: "講義Day1内で解説した、あなたのペルソナが抱える悩みを120%あぶり出すワークシートです。"
+            },
+            {
+                id: 202,
+                title: "公式LINE 自動応答配信パーフェクトテンプレート.pdf",
+                category: "集客・導線",
+                size: "2.8 MB",
+                desc: "コピーしてすぐに使える、LINEステップ配信の成約率を最大化するためのテンプレートです。"
+            },
+            {
+                id: 203,
+                title: "愛され本命商品パッケージング構築設計図.pdf",
+                category: "ローンチ・販売",
+                size: "3.2 MB",
+                desc: "あなたの商品を独自の強みで包み込み、高価値商品として構成するためのロードマップ記入用紙。"
+            },
+            {
+                id: 204,
+                title: "起業初期におすすめの神ツール比較・連携マニュアル.pdf",
+                category: "自動化システム",
+                size: "950 KB",
+                desc: "起業初心者でも扱いやすい自動化ツール・決済サービス（Stripe、各種スタンド等）の特徴比較と連携手順のまとめ。"
+            }
+        ];
+
+        // 状態管理
+        let currentTab = 'dashboard';
+        let activePlayingVideo = null;
+        let isMockVideoPlaying = false;
+        let videoProgressInterval = null;
+
+        // 初期化
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderAll();
+            setupMobileMenu();
+        });
+
+        // モバイルナビの開閉
+        function setupMobileMenu() {
+            const toggle = document.getElementById('menu-toggle');
+            const sidebar = document.querySelector('aside');
+            if (toggle && sidebar) {
+                toggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('w-full');
+                    sidebar.classList.toggle('absolute');
+                    sidebar.classList.toggle('z-50');
+                    sidebar.classList.toggle('hidden');
+                });
+            }
+        }
+
+        // タブの切り替え
+        function switchTab(tabId) {
+            currentTab = tabId;
+            
+            // 全てのタブコンテンツを隠す
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // 対象のタブを表示
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // サイドメニューのアクティブ表示変更
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.classList.remove('active', 'bg-primary-light', 'color-primary');
+                item.classList.add('text-neutral-500');
+            });
+
+            // クリックした要素、または紐づくメニューアイテムをアクティブ化
+            const activeItem = Array.from(navItems).find(item => {
+                return item.getAttribute('onclick').includes(`'${tabId}'`);
+            });
+            if (activeItem) {
+                activeItem.classList.add('active', 'bg-primary-light', 'color-primary');
+                activeItem.classList.remove('text-neutral-500');
+            }
+
+            // ヘッダータイトルの変更
+            const pageTitle = document.getElementById('page-title');
+            const titleMap = {
+                dashboard: 'ダッシュボード',
+                zoom: 'Zoom講義・スケジュール',
+                archives: '講義アーカイブ',
+                materials: 'ワークブック・資料',
+                billing: 'ご契約・マイページ',
+                admin: '【管理者ツール】コンテンツ管理'
+            };
+            pageTitle.innerText = titleMap[tabId] || '会員ポータル';
+
+            // レンダリング更新
+            renderAll();
+        }
+
+        // 全レンダリング関数
+        function renderAll() {
+            renderDashboard();
+            renderZoom();
+            renderArchives();
+            renderMaterials();
+        }
+
+        // 1. ダッシュボードの描画
+        function renderDashboard() {
+            // 直近のZoom（最初の1件）
+            const nextZoomContainer = document.getElementById('dashboard-next-zoom');
+            const activeZoom = zoomSchedules[0]; // 簡易的に最初の予定を取得
+            
+            if (activeZoom) {
+                nextZoomContainer.innerHTML = `
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 p-4 bg-[#F5EFEB] rounded-xl border border-neutral-100">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-red-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse">LIVE</span>
+                                <span class="text-xs text-neutral-400">担当: ${activeZoom.speaker} 講師</span>
+                            </div>
+                            <h5 class="text-sm font-bold text-neutral-800">${activeZoom.title}</h5>
+                            <p class="text-xs text-neutral-500 flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${activeZoom.datetime}
+                            </p>
+                        </div>
+                        <button onclick="joinZoom('${activeZoom.url}')" class="bg-primary hover:bg-[#8C6250]/90 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-all shadow-sm shrink-0 flex items-center gap-2">
+                            <i data-lucide="video" class="w-4 h-4"></i> Zoom会場に入室する
+                        </button>
+                    </div>
+                `;
+            } else {
+                nextZoomContainer.innerHTML = `<p class="text-xs text-neutral-400">現在、直近のLIVE予定はありません。</p>`;
+            }
+
+            // 最新のアーカイブ（最新2本）
+            const latestArchivesContainer = document.getElementById('dashboard-latest-archives');
+            const latestVideos = archiveVideos.slice(0, 2);
+            
+            latestArchivesContainer.innerHTML = latestVideos.map(video => `
+                <div class="border border-neutral-50 hover:border-neutral-100 rounded-xl p-4 transition-all hover:shadow-sm bg-neutral-50/50 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="bg-[#F5EFEB] text-[#8C6250] text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">${video.category}</span>
+                            <span class="text-[10px] text-neutral-400">${video.date}</span>
+                        </div>
+                        <h5 class="text-xs font-bold text-neutral-700 mt-2.5 line-clamp-1">${video.title}</h5>
+                        <p class="text-[11px] text-neutral-500 mt-1 line-clamp-2">${video.desc}</p>
+                    </div>
+                    <div class="flex items-center justify-between mt-4 border-t border-neutral-100/50 pt-2">
+                        <span class="text-[10px] text-neutral-400 flex items-center gap-1">
+                            <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${video.duration}
+                        </span>
+                        <button onclick="playVideoFromDashboard(${video.id})" class="text-xs color-primary font-semibold hover:underline flex items-center gap-1">
+                            視聴する <i data-lucide="play" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            // 最新の配布資料（最新3件）
+            const latestMaterialsContainer = document.getElementById('dashboard-latest-materials');
+            const latestMats = materials.slice(0, 3);
+            
+            latestMaterialsContainer.innerHTML = latestMats.map(mat => `
+                <div class="flex items-center justify-between p-3 rounded-xl border border-neutral-50 hover:border-neutral-100 transition-all bg-white hover:shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="p-2 bg-[#FAEDCD] text-[#D4A373] rounded-lg">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                        </div>
+                        <div class="max-w-[150px] md:max-w-[200px]">
+                            <p class="text-xs font-bold text-neutral-700 truncate">${mat.title}</p>
+                            <p class="text-[10px] text-neutral-400">${mat.category} · ${mat.size}</p>
+                        </div>
+                    </div>
+                    <a href="${getFakeDownloadLink(mat.title)}" download class="p-2 text-neutral-400 hover:text-[#8C6250] transition-all">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // 2. Zoomスケジュールの描画
+        function renderZoom() {
+            const activeCard = document.getElementById('active-zoom-card');
+            const scheduleList = document.getElementById('zoom-schedule-list');
+            
+            // ライブ中または最優先のカード
+            const primaryZoom = zoomSchedules.find(z => z.isActive) || zoomSchedules[0];
+
+            if (primaryZoom) {
+                activeCard.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-accent p-6 shadow-sm relative overflow-hidden">
+                        <div class="absolute right-0 top-0 bg-accent text-white text-[10px] font-bold px-4 py-1.5 rounded-bl-xl tracking-widest">
+                            RECOMMEND LIVE
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                            <div class="lg:col-span-2 space-y-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="bg-amber-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider animate-pulse">特別グルコン</span>
+                                    <span class="text-xs text-neutral-400">メイン講師: ${primaryZoom.speaker}</span>
+                                </div>
+                                <h4 class="text-lg md:text-xl font-bold text-neutral-800">${primaryZoom.title}</h4>
+                                <p class="text-xs text-neutral-500 leading-relaxed font-light">${primaryZoom.desc}</p>
+                                <div class="flex flex-wrap gap-4 text-xs">
+                                    <span class="flex items-center gap-1 text-neutral-500">
+                                        <i data-lucide="calendar" class="w-4 h-4 text-[#D4A373]"></i>
+                                        日時: <strong>${primaryZoom.datetime}</strong>
+                                    </span>
+                                    <span class="flex items-center gap-1 text-neutral-500">
+                                        <i data-lucide="link" class="w-4 h-4 text-[#D4A373]"></i>
+                                        ツール: <strong>Zoom ミーティング</strong>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-stretch gap-2.5 bg-[#FAEDCD]/30 p-4 rounded-xl border border-[#FAEDCD]">
+                                <button onclick="joinZoom('${primaryZoom.url}')" class="w-full bg-primary hover:bg-[#8C6250]/90 text-white text-xs font-bold py-3 rounded-xl transition-all shadow-sm flex items-center justify-center gap-2">
+                                    <i data-lucide="video" class="w-4 h-4"></i> Zoom会場へ入室
+                                </button>
+                                <button onclick="copyToClipboard('${primaryZoom.url}')" class="w-full bg-white hover:bg-neutral-50 border border-neutral-200 text-neutral-600 text-[11px] font-medium py-2 rounded-lg transition-all flex items-center justify-center gap-1.5">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> 配信リンクをコピー
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 全スケジュール一覧
+            scheduleList.innerHTML = zoomSchedules.map(schedule => `
+                <div class="p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:bg-neutral-50 transition-all">
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-bold text-[#D4A373] tracking-widest uppercase">${schedule.speaker} 講師</span>
+                        <h5 class="text-sm font-bold text-neutral-700">${schedule.title}</h5>
+                        <p class="text-xs text-neutral-400 flex items-center gap-1">
+                            <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${schedule.datetime}
+                        </p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="copyToClipboard('${schedule.url}')" class="p-2 border border-neutral-100 hover:bg-white rounded-xl text-neutral-400 hover:text-neutral-600 transition-all" title="リンクコピー">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="joinZoom('${schedule.url}')" class="bg-white hover:bg-neutral-50 border border-neutral-200 text-[#8C6250] text-xs font-semibold px-4 py-2 rounded-xl transition-all">
+                            参加する
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // 3. アーカイブの描画
+        function renderArchives(filterCategory = 'all') {
+            const grid = document.getElementById('archives-grid');
+            
+            const filteredVideos = filterCategory === 'all' 
+                ? archiveVideos 
+                : archiveVideos.filter(v => v.category === filterCategory);
+
+            grid.innerHTML = filteredVideos.map(video => `
+                <div class="bg-white rounded-2xl border border-neutral-100 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                    <div class="p-5 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-[#F5EFEB] text-[#8C6250] text-[9px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">${video.category}</span>
+                            <span class="text-[10px] text-neutral-400 font-medium">${video.date}</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-neutral-800 text-sm group-hover:color-primary transition-all line-clamp-1">${video.title}</h4>
+                            <p class="text-xs text-neutral-500 mt-2 line-clamp-2 leading-relaxed font-light">${video.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-3 border-t border-neutral-50 flex items-center justify-between">
+                        <span class="text-[11px] text-neutral-400 flex items-center gap-1">
+                            <i data-lucide="clock" class="w-4 h-4"></i> ${video.duration}
+                        </span>
+                        <div class="flex items-center gap-2">
+                            ${video.completed ? `
+                                <span class="text-[10px] text-green-600 font-bold bg-green-50 px-2 py-1 rounded flex items-center gap-1">
+                                    <i data-lucide="check" class="w-3 h-3"></i> 完了
+                                </span>
+                            ` : ''}
+                            <button onclick="selectVideo(${video.id})" class="bg-[#8C6250] hover:bg-[#8C6250]/90 text-white text-xs font-medium px-4 py-1.5 rounded-lg transition-all shadow-sm flex items-center gap-1">
+                                <i data-lucide="play" class="w-3.5 h-3.5"></i> 再生
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // アーカイブ動画カテゴリーフィルター
+        function filterVideos(category) {
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-[#8C6250]', 'text-white');
+                btn.classList.add('text-neutral-600', 'bg-white', 'border', 'border-neutral-100');
+            });
+
+            // クリックされたボタンをアクティブに
+            const activeBtn = Array.from(document.querySelectorAll('.category-btn')).find(btn => {
+                return btn.getAttribute('onclick').includes(`'${category}'`);
+            });
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'bg-[#8C6250]', 'text-white');
+                activeBtn.classList.remove('text-neutral-600', 'bg-white', 'border', 'border-neutral-100');
+            }
+
+            renderArchives(category);
+        }
+
+        // ダッシュボードから動画再生へジャンプ
+        function playVideoFromDashboard(videoId) {
+            switchTab('archives');
+            selectVideo(videoId);
+        }
+
+        // 動画選択
+        function selectVideo(videoId) {
+            const video = archiveVideos.find(v => v.id === videoId);
+            if (!video) return;
+
+            activePlayingVideo = video;
+            stopMockVideo(); // 再生中ならリセット
+
+            // プレイヤー表示切り替え
+            const playerContainer = document.getElementById('video-player-container');
+            playerContainer.classList.remove('hidden');
+
+            document.getElementById('player-active-title').innerText = video.title;
+            document.getElementById('player-active-desc').innerText = video.desc;
+            document.getElementById('player-active-title-bottom').innerText = video.title;
+            document.getElementById('player-active-category').innerText = video.category;
+            document.getElementById('player-active-date').innerText = `配信日: ${video.date} · 本編: ${video.duration}`;
+
+            // 受講完了ボタンの見た目更新
+            updateCompletedButtonState(video.completed);
+
+            // プレイヤーエリアまでスムーズスクロール
+            playerContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 受講完了切り替え
+        function toggleVideoCompleted() {
+            if (!activePlayingVideo) return;
+            activePlayingVideo.completed = !activePlayingVideo.completed;
+            updateCompletedButtonState(activePlayingVideo.completed);
+            renderArchives(); // 一覧表示の「完了」ステータスを更新
+            showToast(activePlayingVideo.completed ? "受講完了としてマークしました！🌸" : "受講ステータスを未完了に戻しました。");
+        }
+
+        function updateCompletedButtonState(isCompleted) {
+            const btn = document.getElementById('completed-btn');
+            if (isCompleted) {
+                btn.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i> <span class="text-green-600 font-semibold">受講完了</span>`;
+                btn.className = "flex items-center gap-2 bg-green-50 border border-green-200 text-xs font-semibold px-4 py-2 rounded-xl transition-all";
+            } else {
+                btn.innerHTML = `<i data-lucide="circle" class="w-4 h-4 text-neutral-400"></i> <span>受講完了にする</span>`;
+                btn.className = "flex items-center gap-2 border border-neutral-200 hover:border-neutral-300 text-xs font-semibold px-4 py-2 rounded-xl transition-all bg-white text-neutral-600";
+            }
+            lucide.createIcons();
+        }
+
+        // 模擬動画再生
+        function playMockVideo() {
+            isMockVideoPlaying = true;
+            document.getElementById('mock-video-playing').classList.remove('hidden');
+            
+            let percent = 0;
+            const progress = document.getElementById('video-progress');
+            const timeCurrent = document.getElementById('video-time-current');
+            
+            videoProgressInterval = setInterval(() => {
+                percent += 2;
+                if (percent <= 100) {
+                    progress.style.width = `${percent}%`;
+                    // 再生時間のシミュレーション
+                    let secondsTotal = 2720; // 45分20秒
+                    let secCurrent = Math.floor(secondsTotal * (percent / 100));
+                    let min = Math.floor(secCurrent / 60);
+                    let sec = secCurrent % 60;
+                    timeCurrent.innerText = `${min}:${sec < 10 ? '0' + sec : sec}`;
+                } else {
+                    clearInterval(videoProgressInterval);
+                    // 最後までいったら自動完了
+                    if (activePlayingVideo && !activePlayingVideo.completed) {
+                        toggleVideoCompleted();
+                    }
+                }
+            }, 500);
+        }
+
+        function stopMockVideo() {
+            isMockVideoPlaying = false;
+            clearInterval(videoProgressInterval);
+            document.getElementById('mock-video-playing').classList.add('hidden');
+            const progress = document.getElementById('video-progress');
+            if (progress) progress.style.width = '0%';
+        }
+
+        // 4. 配布資料ダウンロードの描画
+        function renderMaterials(filteredList = materials) {
+            const container = document.getElementById('materials-container');
+            
+            if (filteredList.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-neutral-400 text-xs">
+                        一致する資料が見つかりませんでした。
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredList.map(mat => `
+                <div class="bg-white rounded-2xl border border-neutral-100 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-[#FAEDCD] text-[#D4A373] text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">${mat.category}</span>
+                            <span class="text-[10px] text-neutral-400 font-bold">${mat.size}</span>
+                        </div>
+                        <h4 class="font-bold text-neutral-800 text-sm">${mat.title}</h4>
+                        <p class="text-xs text-neutral-500 leading-relaxed font-light">${mat.desc}</p>
+                    </div>
+                    <div class="pt-4 border-t border-neutral-50 mt-4 flex items-center justify-between">
+                        <span class="text-[10px] text-neutral-400">フォーマット: PDF</span>
+                        <a href="${getFakeDownloadLink(mat.title)}" download class="flex items-center gap-1.5 bg-[#8C6250] hover:bg-[#8C6250]/90 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-sm">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>ダウンロード</span>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // 資料検索
+        function searchMaterials() {
+            const query = document.getElementById('material-search').value.toLowerCase();
+            const filtered = materials.filter(mat => {
+                return mat.title.toLowerCase().includes(query) || mat.desc.toLowerCase().includes(query) || mat.category.toLowerCase().includes(query);
+            });
+            renderMaterials(filtered);
+        }
+
+        // 契約プラン・アカウントセーブ
+        function saveProfile(event) {
+            event.preventDefault();
+            const nickname = document.getElementById('profile-nickname').value || '櫻井 美咲';
+            document.querySelector('.text-neutral-700.font-semibold').innerText = `${nickname} 様`;
+            showToast("プロフィール設定を保存しました。✨");
+        }
+
+        // 管理者用ツール：動画アーカイブ追加
+        function adminAddVideo(event) {
+            event.preventDefault();
+            const title = document.getElementById('admin-video-title').value;
+            const category = document.getElementById('admin-video-category').value;
+            const desc = document.getElementById('admin-video-desc').value;
+            const url = document.getElementById('admin-video-url').value;
+
+            const newVideo = {
+                id: Date.now(),
+                title: title,
+                category: category,
+                desc: desc || "管理者によって追加された講義ビデオです。",
+                url: url,
+                duration: "1時間05分",
+                date: new Date().toLocaleDateString('ja-JP'),
+                completed: false
+            };
+
+            archiveVideos.unshift(newVideo); // 先頭に追加
+            showToast(`講義「${title}」のアーカイブを公開しました！📣`);
+            document.getElementById('admin-add-video').reset();
+            renderAll();
+        }
+
+        // 管理者用ツール：Zoom予定追加
+        function adminAddZoom(event) {
+            event.preventDefault();
+            const title = document.getElementById('admin-zoom-title').value;
+            const datetime = document.getElementById('admin-zoom-datetime').value;
+            const speaker = document.getElementById('admin-zoom-speaker').value;
+            const url = document.getElementById('admin-zoom-url').value;
+
+            const newZoom = {
+                id: Date.now(),
+                title: title,
+                datetime: datetime,
+                speaker: speaker,
+                url: url,
+                isActive: false,
+                desc: "追加された新しいライブ配信講義です。"
+            };
+
+            zoomSchedules.push(newZoom);
+            showToast(`ライブ「${title}」をスケジュール追加しました！📅`);
+            document.getElementById('admin-add-zoom').reset();
+            renderAll();
+        }
+
+        // 管理者用ツール：資料追加
+        function adminAddMaterial(event) {
+            event.preventDefault();
+            const title = document.getElementById('admin-material-title').value;
+            const category = document.getElementById('admin-material-category').value;
+            const desc = document.getElementById('admin-material-desc').value;
+
+            const newMaterial = {
+                id: Date.now(),
+                title: title,
+                category: category,
+                size: "1.2 MB",
+                desc: desc || "新しくアップロードされた配布資料レジュメです。"
+            };
+
+            materials.unshift(newMaterial);
+            showToast(`資料「${title}」の配信を開始しました！📄`);
+            document.getElementById('admin-add-material').reset();
+            renderAll();
+        }
+
+
+        // ヘルパー: トースト表示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = message;
+            
+            toast.classList.remove('opacity-0', 'translate-y-20', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-20', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // ヘルパー: 模擬ダウンロード用のデータ生成
+        function getFakeDownloadLink(title) {
+            const blob = new Blob([`Salon de Réussir - 会員限定資料: ${title}`], { type: 'text/plain' });
+            return URL.createObjectURL(blob);
+        }
+
+        // ヘルパー: Zoomリンク参加処理
+        function joinZoom(url) {
+            showToast("Zoomアプリを起動しています...💻");
+            setTimeout(() => {
+                window.open(url, '_blank');
+            }, 1000);
+        }
+
+        // ヘルパー: コピー処理（クリップボードAPI非対応時のためのレガシーコピー）
+        function copyToClipboard(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast("リンクをクリップボードにコピーしました！📋");
+        }
+    </script>
+</body>
+</html>
+
+```
